@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  body {
+    @apply font-cairo bg-cream-100 text-royal-950 antialiased;
+    line-height: 1.6;
+    touch-action: manipulation;
+  }
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+    font-size: 16px;
+  }
+  ::selection {
+    @apply bg-gold-400/30;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg font-bold transition-all duration-200 active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn bg-wood-500 text-cream-50 hover:bg-wood-600 shadow-soft;
+  }
+  .btn-gold {
+    @apply btn bg-bronze-500 text-white hover:bg-bronze-600 shadow-soft;
+  }
+  .btn-gold-outline {
+    @apply btn border border-bronze-500 bg-transparent text-bronze-500 hover:bg-bronze-500/10;
+  }
+  .btn-whatsapp {
+    @apply btn bg-[#1B4332] text-white hover:bg-[#23603f] shadow-soft;
+  }
+  .btn-outline {
+    @apply btn border border-wood-500 text-wood-500 hover:bg-wood-500 hover:text-cream-50;
+  }
+  .btn-ghost {
+    @apply btn text-slate-dark hover:bg-cream-200;
+  }
+  .field {
+    @apply w-full rounded-lg border border-cream-300 bg-white px-4 py-3 text-royal-950 placeholder:text-slate-mid/60 focus:border-bronze-400 focus:outline-none focus:ring-2 focus:ring-bronze-400/25 transition;
+  }
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-walnut-900;
+  }
+  .card {
+    @apply rounded-lg bg-white shadow-sm border border-cream-300;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+  .section-title {
+    @apply text-xl md:text-2xl font-semibold tracking-tight text-walnut-900;
+  }
+  .gold-divider {
+    @apply relative inline-block;
+  }
+  .gold-divider::after {
+    content: '';
+    @apply absolute -bottom-2 right-0 h-px w-10 bg-bronze-400;
+  }
+}
